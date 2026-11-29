@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>EMS Bridge 已搬遷｜舊站停止服務公告</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: #162a3a;
+      background: #eef4f6;
+    }
+
+    body {
+      display: grid;
+      min-height: 100svh;
+      margin: 0;
+      padding: 1.5rem;
+      box-sizing: border-box;
+      place-items: center;
+    }
+
+    main {
+      box-sizing: border-box;
+      width: min(100%, 37rem);
+      padding: clamp(1.5rem, 5vw, 3rem);
+      border: 1px solid #d5e2e7;
+      border-top: 0.35rem solid #00625e;
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 1rem 2.75rem rgb(22 42 58 / 8%);
+      line-height: 1.65;
+    }
+
+    .brand {
+      margin: 0;
+      color: #00625e;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0.25rem 0 1rem;
+      font-size: clamp(1.85rem, 5vw, 2.65rem);
+      line-height: 1.2;
+    }
+
+    p { margin: 0 0 1rem; }
+
+    .destination {
+      color: #00625e;
+      overflow-wrap: anywhere;
+    }
+
+    .primary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      margin: 0.25rem 0 0.85rem;
+      padding: 0.3rem 1rem;
+      border-radius: 0.5rem;
+      background: #00625e;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .primary:hover { background: #004b48; }
+
+    .automatic {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.15rem 0.65rem;
+      margin: 0;
+      color: #4a616e;
+      font-size: 0.9rem;
+    }
+
+    .automatic[hidden] { display: none; }
+
+    button {
+      min-height: 2.75rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #00625e;
+      font: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 0.18rem solid #00625e;
+      outline-offset: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="brand">EMS Bridge</p>
+    <h1>平台已搬遷</h1>
+    <p>因應 Zeabur 主機關站，本舊站將於 <strong><time datetime="2026-12-31">2026 年 12 月 31 日</time></strong> 停止服務。</p>
+    <p>請改用以下新網址，並協助更新書籤與單位內使用的連結。</p>
+    <p><a class="destination" href="https://ems-bridge.wfhai.org/">https://ems-bridge.wfhai.org/</a></p>
+    <a class="primary" id="new-site" href="https://ems-bridge.wfhai.org/">前往 EMS Bridge 新站</a>
+    <p class="automatic" id="automatic" hidden>
+      <span id="redirect-status" role="status">15 秒後自動前往新站</span>
+      <button type="button" id="cancel-redirect">取消自動跳轉</button>
+    </p>
+  </main>
+  <script>
+    const newSite = document.getElementById('new-site');
+    const automatic = document.getElementById('automatic');
+    const cancelRedirect = document.getElementById('cancel-redirect');
+    const redirectStatus = document.getElementById('redirect-status');
+
+    const redirectTimer = window.setTimeout(() => {
+      window.location.replace(newSite.href);
+    }, 15_000);
+
+    cancelRedirect.addEventListener('click', () => {
+      window.clearTimeout(redirectTimer);
+      redirectStatus.textContent = '已取消自動跳轉';
+      cancelRedirect.hidden = true;
+      newSite.focus();
+    });
+
+    automatic.hidden = false;
+  </script>
+</body>
+</html>
