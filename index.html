@@ -814,8 +814,8 @@
   const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
   // ===== Webhook Config =====
-  const N8N_WEBHOOK_URL = 'https://n8nwfh.zeabur.app/webhook/fromhospital';
-  const N8N_CREATE_CASE_WEBHOOK_URL = 'https://n8nwfh.zeabur.app/webhook/case_bulid';
+  const N8N_WEBHOOK_URL = 'https://n8n.wfhai.org/webhook/fromhospital';
+  const N8N_CREATE_CASE_WEBHOOK_URL = 'https://n8n.wfhai.org/webhook/case_bulid';
 
   async function notifyN8n(payload, url = N8N_WEBHOOK_URL) {
     if (!url || url === 'YOUR_N8N_WEBHOOK_URL_HERE') return;
